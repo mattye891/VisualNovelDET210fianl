@@ -1,0 +1,82 @@
+# NotDefeat
+@back Inn id:Inn
+V.Confused: Hello? Is anyone there?
+Loud Scurrying sounds
+V.Surprised: What the!?
+@goto InnFight
+
+# Defeatfirst
+A person, presumably the innkeeper, pops up from behind the counter
+@char CL.Confused pos:75,25
+CL: Is it safe to come out?
+V.Neutral: yeah...*huff*...yeah I think it is.
+CL.Happy: That's a relief. I thought that thing would never leave.
+# Choice
+@back Inn id:Inn
+@char CL.Neutral pos:75,25
+@choice "What was that thing?" id:Choice1 goto:Inn#WhatWas
+@choice "Who are you" goto:Inn#WhoAre id:Who
+
+@choice Leave
+    @remove Inn
+    @goto MainArea1#DirectionChoice1
+# WhatWas
+V.Confused: What the heck was that thing?!
+CL.Neutral: One of Darius's monsters. Been terrorizing my inn for months. New customers haven't come int since.
+V.Neutral: Maybe it's because the building's falling apart?
+CL.Angry: Yeah, who do you think did that, genius?
+V.Sad: Fair point
+@addChoice "Who's Darius?" id:Choice1
+    @goto Inn#Darius
+@goto Inn#Choice
+
+# Darius
+V.Confused: Who's Darius?
+CL.Neutral: One of the members of the king's court. Well former members.
+V.Confused: Former?
+CL: That's what I've heard at least. Only way info from the castle gets to us common folk is by newspaper.
+{CLName}gestures to a wall that has many torn papers on it.
+@addChoice "Check out the news paper" id:Choice1
+    @goto Inn#Newspaper
+@goto Inn#Choice
+
+# Newspaper
+V: I'm going to have a look at what's left of the newspapers
+@remove CL
+Valeria walks over to the wall. There a newspaper clippings scattered all over.
+Valeria walks up to get a closer look.
+The words "Magic" and "Foreign" are the only words still legible. [wait .75]They're also on every single newspaper there.
+@goto Inn#Choice
+
+# WhoAre
+V: Who are you exactly?
+CL.Happy: Name's Clementine. I'm the owner of this fine establishment.[set CLName="Clementine"]
+@format <size=20>%TEXT%</size>
+V.Neutral: Fine is certainly one word for it.
+@format default
+CL.Angry: I'll have you know this inn was one of the busiest in the city!
+@wait .75
+CL.Sad: Or well, it was.
+V.Sad: Because of that thing that attacked?
+CL: Yeah
+@if talkedCyrus&&!hasCoin
+    @addChoice "Do you have any gold coins?" id:Who if:!hasCoin&&canTalkCoin
+        @goto Inn#AskCoin
+@goto Inn#Choice
+
+    
+# AskCoin
+V.Neutral: Do you have any gold coins?
+CL.Confused: Yeah[-] Why? What could you possibly need it for?
+@choice "Tell her about Cyrus"
+    V.Neutral: Cyrus needs it for an elixir that can stop Darius
+    CL.Happy: Well...I suppose I could spare one. It's not like I need it anyways
+    V.Happy: Thank you so much. We'll stop Darius once and for all.
+    @set hasCoin=true
+    @goto Inn#Choice
+@choice "Why do you need it?"
+    V.Angry: Why do you need a gold coin? It's not like there's any place to spend it.
+    V: Or anyone to give change to.
+    CL.Angry: No need to be rude about it!
+    @set canTalkCoin=false
+    @goto Inn#Choice

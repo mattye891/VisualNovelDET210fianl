@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050d909da8f293c4cac3351071715b4d, type: 3}
+  m_Name: CustomVariablesConfiguration
+  m_EditorClassIdentifier: Elringus.Naninovel.Runtime::Naninovel.CustomVariablesConfiguration
+  DefaultScope: 0
+  PredefinedVariables:
+  - name: PHealth
+    value: 10
+  - name: PWait
+    value: false
+  - name: PShield
+    value: false
+  - name: PStamina
+    value: 0
+  - name: PDamage
+    value: 0
+  - name: PFullBlock
+    value: false
+  - name: EHealth
+    value: 1
+  - name: EWait
+    value: false
+  - name: EShield
+    value: false
+  - name: EDamage
+    value: 0
+  - name: EFullBlock
+    value: false
+  - name: defeated1
+    value: false
+  - name: defeated2
+    value: false
+  - name: defeated3
+    value: false
+  - name: defeated4
+    value: false
+  - name: EChoice
+    value: 1
+  - name: CLName
+    value: '"Innkeeper"'
+  - name: CYName
+    value: '"???"'
+  - name: hasWrench
+    value: false
+  - name: hasMachine
+    value: false
+  - name: hasCoin
+    value: false
+  - name: hasWater
+    value: false
+  - name: canTalkCoin
+    value: false
+  - name: talkedCyrus
+    value: false
+  - name: freedCyrus
+    value: false
+  - name: hasMetUnknown
+    value: false
+  - name: givenCoin
+    value: false
+  - name: givenWater
+    value: false
+  - name: hasElixir
+    value: false

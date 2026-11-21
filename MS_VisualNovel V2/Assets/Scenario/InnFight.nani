@@ -1,0 +1,179 @@
+; This is to text the combat?
+# FightStart
+A large rat leaps out int front of Valeria!
+@char V.Combat pos:25
+@char SR.Attack pos:75 scale:0.5
+; Can we display the health?
+@set EHealth=6
+@set PHealth=10
+@set EWait=false
+@set PStamina=1
+@showprinter PlayerHealth
+@print "Health: {PHealth}" printer:PlayerHealth !waitInput
+@showPrinter PlayerStamina
+@print "Stamina: {PStamina}" printer:PlayerStamina !waitInput
+@showprinter Dialogue
+@showPrinter EnemyHealth
+@print "Enemy Health: {EHealth}" printer:EnemyHealth !waitInput
+@-
+# DefWhileLoop
+@set PDamage=0
+@set EDamage=0
+@set PShield=false
+@set EShield=false
+@set PFullBlock=false
+@set EFullBlock=false
+@set PWait=false
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@print "Valeria's Turn!" printer:Dialogue
+; The player's combat controls
+@choice "Regular Attack -1 stamina" lock:PStamina<1 goto:InnFight#PRegularAttack
+@choice "Charged Attack -3 stamina" lock:PStamina<3 goto:InnFight#PChargedAttack
+@choice "Block -0 Stamina" goto:InnFight#PShield
+@choice "Charge Weapon +1 stamina" goto:InnFight#PWait
+
+# PRegularAttack
+@print "Valeria lunges forward with her claymore!" printer:Dialogue
+@set PDamage=2
+@set PStamina--
+@goto #EnemyTurn
+
+# PChargedAttack
+@print "Valeria's claymore releases a large blast of lightning!" printer:Dialogue
+@set PStamina-=3
+@set PDamage=4
+@set PWait=true
+@goto #EnemyTurn
+
+# PWait
+@print "Valeria begins charging her weapon!" printer:Dialogue
+@set PDamage=0
+@set PStamina++
+@goto #EnemyTurn
+
+# PShield
+@print "Valeria prepares to block incoming attacks with her claymore" printer:Dialogue
+@set PDamage=0
+@set PShield=true
+@if PShield
+    @random weight:53,47
+        @set PFullBlock=false
+        @set PFullBlock=true
+@endIf
+@goto #EnemyTurn
+
+# EnemyTurn
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@print "Enemy's Turn!" printer:Dialogue
+@-
+; Enemy's combat
+@set EShield=false
+@random weight:50,25,25
+    @set EChoice=1
+    @set EChoice=2
+    @set EChoice=3
+
+@if EWait
+    @goto #EChargedAttack
+@else if:!EWait
+    @if EChoice==1
+        @goto #ERegularAttack
+    @else if:EChoice==2
+        @goto #EWait
+    @else if:EChoice==3
+        @goto InnFight#EShield
+
+# ERegularAttack
+@set EDamage=2
+@print "The rat lunges forward and scratches at Valeria" printer:Dialogue
+@-
+@goto #Damage
+
+# EChargedAttack
+@set EDamage=3
+@set EWait=false
+@print "The rat growls before running forward and sinking it's sharp teeth into Valeria" printer:Dialogue
+@-
+@goto #Damage
+
+# EWait
+@set EWait=true
+@set EDamage=0
+@print "The rat begins to hiss and growl while preparing to run and bite Valeria." printer:Dialogue
+@-
+@print "Valeria should prepare for a damaging blow" printer:Dialogue
+@-
+@goto #Damage
+
+# EShield
+@set EShield=true
+@set EDamage=0
+@random weight:55,45 if:EShield
+    @set EFullBlock=false
+    @set EFullBlock=true
+@print "The rat curls up into a ball letting only bone be exposed." printer:Dialogue
+@-
+@goto #Damage
+
+; Damage Calculations
+@-
+# Damage
+@if EShield&&PDamage!=0
+    @if EFullBlock
+        @print "The rat blocked the entire attack!" printer:Dialogue !waitInput
+        @-
+        @set PDamage=0
+    @else
+        @set PDamage--
+        @print "The rat only blocked part of the attack!" printer:Dialogue
+        @-
+@endIf
+
+# EnemyDamaged
+@set EHealth-=PDamage
+@set EHealth=0 if:EHealth<0
+@print "Enemy Health: {EHealth}" printer:EnemyHealth speed:10
+@if EHealth<=0
+    @goto InnFight#Win
+
+@if PShield&&EDamage!=0
+    @if PFullBlock
+        @print "Valeria blocked the entire attack!" printer:Dialogue
+        @-
+        @set EDamage=0
+    @else
+        @set EDamage--
+        @print "Valeria blocked part of the attack!" printer:Dialogue
+        @-
+
+@set PHealth-=EDamage
+@set PHealth=0 if:PHealth<0
+@print "Health: {PHealth}" printer:PlayerHealth speed:10
+@else if:PHealth<=0
+    @goto InnFight#Lose
+
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@set PStamina++ if:!PWait
+@goto InnFight#DefWhileLoop
+
+# Lose
+@print "You lost!" printer:Dialogue
+@-
+@goto #FightStart
+
+# Win
+@print "You won!" printer:Dialogue
+@-
+@char SR.Dead
+@goto #End
+@-
+
+# End
+@hidePrinter PlayerStamina
+@hidePrinter PlayerHealth
+@hidePrinter EnemyHealth
+
+The rat collapses to the floor before disappearing in a puff of smoke
+@remove SR
+@set defeat1=true
+@goto Inn#Defeatfirst

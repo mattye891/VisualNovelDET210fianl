@@ -1,0 +1,33 @@
+@back id:Fountain
+The fountain is cracked, letting the water flow to some of the plants.
+V.Happy: At least there's still <i>some</i> life here.
+# FountChoice
+@choice "Check out fountain" goto:Fountain#Fountain
+@choice "Check out plants" goto:Fountain#Plants
+
+@choice Leave
+    @remove Fountain
+    @goto MainArea1#DirectionChoice1
+
+# Fountain
+Valeria walks over to the glittering water
+@if talkedCyrus&&!hasWater
+    Valeria takes out the small bottle Cyrus gave her and scoops up the water.
+    V.Happy: Got the water!
+    @set hasWater=true
+    @goto Fountain#FountChoice
+@else if:talkedCyrus&&!hasCoin
+    V.Happy: Cyrus said there might be a coin in the fountain. I guess he was right
+    @set hasCoin=true
+@else
+    V: The fountain truly is beautiful
+@goto Fountain#FountChoice
+# Plants
+Valeria walks over to the plants
+V.Neutral: I should probably leave the plants alone
+V: They've been through enough
+@goto Fountain#FountChoice
+
+
+
+    

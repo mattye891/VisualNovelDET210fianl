@@ -1,0 +1,610 @@
+{
+    "Assets": [
+        {
+            "guid": "f678b2ec201cac34faa90ee8a6260057",
+            "prefix": "Backgrounds/BackAlley",
+            "path": "BlackSmith",
+            "group": "Backgrounds/c5ac2fd4-b9ea-4365-b5ef-0e65bf77c95e"
+        },
+        {
+            "guid": "a8277f516b9ae054289b98ac9bc8a9b8",
+            "prefix": "Backgrounds/BackAlley",
+            "path": "CyrusInterior",
+            "group": "Backgrounds/c5ac2fd4-b9ea-4365-b5ef-0e65bf77c95e"
+        },
+        {
+            "guid": "4bb184fb0a26ab544955ac9ea05233af",
+            "prefix": "Backgrounds/BackAlley",
+            "path": "Main",
+            "group": "Backgrounds/c5ac2fd4-b9ea-4365-b5ef-0e65bf77c95e"
+        },
+        {
+            "guid": "be9279c2dcaab32448f7515015b4439c",
+            "prefix": "Backgrounds/BackAlley",
+            "path": "MoltenShop",
+            "group": "Backgrounds/c5ac2fd4-b9ea-4365-b5ef-0e65bf77c95e"
+        },
+        {
+            "guid": "4bb184fb0a26ab544955ac9ea05233af",
+            "prefix": "Backgrounds/BackAlley",
+            "path": "RockBlockShop",
+            "group": "Backgrounds/c5ac2fd4-b9ea-4365-b5ef-0e65bf77c95e"
+        },
+        {
+            "guid": "c281ed44841e2af43a44cd7efabce047",
+            "prefix": "Backgrounds/BadEnd",
+            "path": "BadEnd",
+            "group": "Backgrounds/0a48343a-95a2-4f48-a073-dee3283605fd"
+        },
+        {
+            "guid": "28865d41ff5a9b84580459bd1a3cefb6",
+            "prefix": "Backgrounds/BadEnd",
+            "path": "BadEndCity",
+            "group": "Backgrounds/0a48343a-95a2-4f48-a073-dee3283605fd"
+        },
+        {
+            "guid": "90b51908c2e23084e80e6d3d0198a2a3",
+            "prefix": "Backgrounds/BadEnd",
+            "path": "Black",
+            "group": "Backgrounds/0a48343a-95a2-4f48-a073-dee3283605fd"
+        },
+        {
+            "guid": "2004383245967664785b9ea405f1a023",
+            "prefix": "Backgrounds/Fountain",
+            "path": "Fountain",
+            "group": "Backgrounds/febfd03a-5147-42d8-9a4b-8eb754e89b88"
+        },
+        {
+            "guid": "72bb268a8a003b14b8dcef6b5d5030de",
+            "prefix": "Backgrounds/Inn",
+            "path": "Inn",
+            "group": "Backgrounds/e4ef9e3c-ca9a-479c-89e0-e932cf1dafbd"
+        },
+        {
+            "guid": "ccb4324aa21026845a5181350ca8624f",
+            "prefix": "Backgrounds/MarketPlace",
+            "path": "Area1",
+            "group": "Backgrounds/6e421d6e-2724-4c9a-bdf9-d213b1ea4c86"
+        },
+        {
+            "guid": "383c1a73428108940a4bedee24a07beb",
+            "prefix": "Backgrounds/MarketPlace",
+            "path": "Area2",
+            "group": "Backgrounds/6e421d6e-2724-4c9a-bdf9-d213b1ea4c86"
+        },
+        {
+            "guid": "b35c0c9c8c9352140aaabbe0606c3a63",
+            "prefix": "Backgrounds/MarketPlace",
+            "path": "Area3",
+            "group": "Backgrounds/6e421d6e-2724-4c9a-bdf9-d213b1ea4c86"
+        },
+        {
+            "guid": "7eaf19abb45fe9444b1b6f0d891654c5",
+            "prefix": "Backgrounds/MarketPlace",
+            "path": "Statue",
+            "group": "Backgrounds/6e421d6e-2724-4c9a-bdf9-d213b1ea4c86"
+        },
+        {
+            "guid": "aadf24aa4122863448947b1dcd818a1c",
+            "prefix": "Characters/CL",
+            "path": "Angry",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "0b97effd05cb9fd44b1ce90280d3752a",
+            "prefix": "Characters/CL",
+            "path": "Confused",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "5f54b597dd3ecf0439e9a3661e3299b3",
+            "prefix": "Characters/CL",
+            "path": "Happy",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "b18be33606d1ffb4ab71a0d1572b0ace",
+            "prefix": "Characters/CL",
+            "path": "Neutral",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "f8992700335e9a748a7a8ada104e43c0",
+            "prefix": "Characters/CL",
+            "path": "Sad",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "0b97effd05cb9fd44b1ce90280d3752a",
+            "prefix": "Characters/CL",
+            "path": "Surprised",
+            "group": "Characters/078d6b50-5067-49b3-9aec-fc240fc5c319"
+        },
+        {
+            "guid": "a98a9a5c7710d894c9b56da22c900691",
+            "prefix": "Characters/CY",
+            "path": "Confused",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "78c08b97d40336d4eb228e839b064d0b",
+            "prefix": "Characters/CY",
+            "path": "Happy",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "c1de6a3dc48ec47418ac3b644e26deff",
+            "prefix": "Characters/CY",
+            "path": "Mad",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "d8a3c02e1a42adc48884e14ba6e94e04",
+            "prefix": "Characters/CY",
+            "path": "Neutral",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "215dd625b2e957f4487e0d0bd206385e",
+            "prefix": "Characters/CY",
+            "path": "Sad",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "a98a9a5c7710d894c9b56da22c900691",
+            "prefix": "Characters/CY",
+            "path": "Surprised",
+            "group": "Characters/fb75730c-ccf5-49c1-9793-13a9bd1a6984"
+        },
+        {
+            "guid": "f8ef7173ddf8c1d4a9f75711c0de24ff",
+            "prefix": "Characters/D",
+            "path": "Confused",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "5115e9869fe05e944a3c130cf8c9b356",
+            "prefix": "Characters/D",
+            "path": "Happy",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "5f2e030ac35eca745a5fd87a4061aad6",
+            "prefix": "Characters/D",
+            "path": "Mad",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "fa9ea2665c66c7e44bba11b7c5def44a",
+            "prefix": "Characters/D",
+            "path": "Neutral",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "2841f36e641d6a74da42530c778eed19",
+            "prefix": "Characters/D",
+            "path": "Sad",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "f8ef7173ddf8c1d4a9f75711c0de24ff",
+            "prefix": "Characters/D",
+            "path": "Surprised",
+            "group": "Characters/91655cfc-2be4-4fb8-9c15-edb71acc740b"
+        },
+        {
+            "guid": "144452efe7aea074dbe24907646d6ef8",
+            "prefix": "Characters/MM",
+            "path": "Neutral",
+            "group": "Characters/a1bbd107-f89c-4633-87b5-bc424fbe148c"
+        },
+        {
+            "guid": "61b286a84a041cc4fbeaeb6c95aacfda",
+            "prefix": "Characters/MW",
+            "path": "Neutral",
+            "group": "Characters/95c53790-f6a6-4761-b9be-0bd8ee253f23"
+        },
+        {
+            "guid": "9b3d53d80ccfefc4e96283c4e89a3dad",
+            "prefix": "Characters/SR",
+            "path": "Attack",
+            "group": "Characters/c34a1256-dd57-4a0a-bb44-53edc4a9e770"
+        },
+        {
+            "guid": "24b5458ce7db92e4b8b2523c8ba3b2b0",
+            "prefix": "Characters/V",
+            "path": "Angry",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "24b5458ce7db92e4b8b2523c8ba3b2b0",
+            "prefix": "Characters/V",
+            "path": "Combat",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "2c14c4d8ca7d1584fa4406291b0f66ce",
+            "prefix": "Characters/V",
+            "path": "Confused",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "27d5a5b30ff6b9348bf6f8bd69e1cfb5",
+            "prefix": "Characters/V",
+            "path": "Determined",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "ec9e393a6d339084caddf4cd92424a52",
+            "prefix": "Characters/V",
+            "path": "Happy",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "1f0b8fc5e33939b48a954876c60aa80a",
+            "prefix": "Characters/V",
+            "path": "Neutral",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "3dfafab1c13aee5428eda6f748d86176",
+            "prefix": "Characters/V",
+            "path": "Sad",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "0bbb5c21c66e1dc4b9b548d259a018e5",
+            "prefix": "Characters/V",
+            "path": "Surprised",
+            "group": "Characters/9e8cb0d5-9d24-40b9-88a2-d5c8c0f57179"
+        },
+        {
+            "guid": "4fa6d62f894ae6e4698bfa8af59e7942",
+            "prefix": "ChoiceHandlers",
+            "path": "ButtonArea",
+            "group": "ChoiceHandlers/976cc6aa-4cc7-470f-a0ec-996c065290a7"
+        },
+        {
+            "guid": "1f6aa29000e839c409e6a9c0704adc96",
+            "prefix": "ChoiceHandlers",
+            "path": "ButtonList",
+            "group": "ChoiceHandlers/131eb109-dae6-4845-9a88-ed08a111a7c4"
+        },
+        {
+            "guid": "0e61df696cabbea448510879ee732b00",
+            "prefix": "ChoiceHandlers",
+            "path": "ChatReply",
+            "group": "ChoiceHandlers/a7e23377-b47f-441e-8419-ca561b966d12"
+        },
+        {
+            "guid": "401f3347c87ac934590b10c5d2e5c518",
+            "prefix": "Scripts",
+            "path": "AlleyWay",
+            "group": ""
+        },
+        {
+            "guid": "aeeefeb71776ffc44aea517cae9df100",
+            "prefix": "Scripts",
+            "path": "BadEnd",
+            "group": ""
+        },
+        {
+            "guid": "4a3ec559f306e3946b0b76c55226d997",
+            "prefix": "Scripts",
+            "path": "BlackSmithFight",
+            "group": ""
+        },
+        {
+            "guid": "4735a3390bcf35247b42deec3c4b88fe",
+            "prefix": "Scripts",
+            "path": "BlackSmithFight 1",
+            "group": ""
+        },
+        {
+            "guid": "a5cb71418618daf4fbb3f9e0888b1de2",
+            "prefix": "Scripts",
+            "path": "CombatQuestionMark 1",
+            "group": ""
+        },
+        {
+            "guid": "a6217ec10fbbf924698b5880157a09af",
+            "prefix": "Scripts",
+            "path": "CyrusHous",
+            "group": ""
+        },
+        {
+            "guid": "0371d351973f5054b895c8f73cd3463b",
+            "prefix": "Scripts",
+            "path": "Fountain",
+            "group": ""
+        },
+        {
+            "guid": "168f521fb742c8b43bdd26c2e5a9133e",
+            "prefix": "Scripts",
+            "path": "Inn",
+            "group": ""
+        },
+        {
+            "guid": "a5cb71418618daf4fbb3f9e0888b1de2",
+            "prefix": "Scripts",
+            "path": "InnFight",
+            "group": ""
+        },
+        {
+            "guid": "4a3ec559f306e3946b0b76c55226d997",
+            "prefix": "Scripts",
+            "path": "InnFight 1",
+            "group": ""
+        },
+        {
+            "guid": "a958433a536566945adaf10fc924301e",
+            "prefix": "Scripts",
+            "path": "MainArea1",
+            "group": ""
+        },
+        {
+            "guid": "a244df50b38b4ddf9f05cd09b4cd9f55",
+            "prefix": "Scripts",
+            "path": "MainArea2",
+            "group": ""
+        },
+        {
+            "guid": "42f38f94cc7f5f444bef611f01a5f60a",
+            "prefix": "Scripts",
+            "path": "MainArea3",
+            "group": ""
+        },
+        {
+            "guid": "4735a3390bcf35247b42deec3c4b88fe",
+            "prefix": "Scripts",
+            "path": "MoltenMonster",
+            "group": ""
+        },
+        {
+            "guid": "a244df50b38b4ddf9f05cd09b4cd9f55",
+            "prefix": "Scripts",
+            "path": "NewScript",
+            "group": ""
+        },
+        {
+            "guid": "f659e7cf6a09b464f913a3eeb37f7e06",
+            "prefix": "Scripts",
+            "path": "OpeningDialogue",
+            "group": ""
+        },
+        {
+            "guid": "33cf06a3f1469e14fab4715557f23b1d",
+            "prefix": "Scripts",
+            "path": "Statue",
+            "group": ""
+        },
+        {
+            "guid": "355d5322b1878f44c89699223e9bb59f",
+            "prefix": "Scripts",
+            "path": "Title",
+            "group": ""
+        },
+        {
+            "guid": "7bf06fa813bb9c34daf521998fa72ab1",
+            "prefix": "Spawn",
+            "path": "Animate",
+            "group": ""
+        },
+        {
+            "guid": "e466d9326b30a4b49a3dad428b4d9968",
+            "prefix": "Spawn",
+            "path": "Blur",
+            "group": ""
+        },
+        {
+            "guid": "ea76638b26a915946b62907dd1e776fd",
+            "prefix": "Spawn",
+            "path": "DepthOfField",
+            "group": ""
+        },
+        {
+            "guid": "be75a73ecccb90b4caa5c14edb9ac467",
+            "prefix": "Spawn",
+            "path": "DigitalGlitch",
+            "group": ""
+        },
+        {
+            "guid": "a9117e2fa90704d45b3e1461596c11ee",
+            "prefix": "Spawn",
+            "path": "Rain",
+            "group": ""
+        },
+        {
+            "guid": "9f56c556ba32fd54fae62347c25a8145",
+            "prefix": "Spawn",
+            "path": "ShakeBackground",
+            "group": ""
+        },
+        {
+            "guid": "1c5b86cf3cfbb1f44ae5641699077da4",
+            "prefix": "Spawn",
+            "path": "ShakeCamera",
+            "group": ""
+        },
+        {
+            "guid": "1224d69e1592d624cbde93d0f7383d91",
+            "prefix": "Spawn",
+            "path": "ShakeCharacter",
+            "group": ""
+        },
+        {
+            "guid": "2795040988e866646801c80024c50be1",
+            "prefix": "Spawn",
+            "path": "ShakePrinter",
+            "group": ""
+        },
+        {
+            "guid": "9f4e71cb27fffa04486737d2cf8d622d",
+            "prefix": "Spawn",
+            "path": "Snow",
+            "group": ""
+        },
+        {
+            "guid": "c4bf810b9b6cc9f44a58fd670678ded4",
+            "prefix": "Spawn",
+            "path": "SunShafts",
+            "group": ""
+        },
+        {
+            "guid": "b47d9659b2be5ee4e95a776f213c9d4b",
+            "prefix": "TextPrinters",
+            "path": "Bubble",
+            "group": "TextPrinters/14ed3398-b52c-4709-8858-bcdb1b81bb6c"
+        },
+        {
+            "guid": "6f9836a3c4f777741b1962979d97e485",
+            "prefix": "TextPrinters",
+            "path": "Chat",
+            "group": "TextPrinters/76f31e1e-6835-48d7-a5bf-d56eaa65edd4"
+        },
+        {
+            "guid": "1bc08ccd31adff6439e97161aa6e1d8b",
+            "prefix": "TextPrinters",
+            "path": "Dialogue",
+            "group": "TextPrinters/179838a8-bab8-450e-a881-08632b941fd3"
+        },
+        {
+            "guid": "6fc486f966177f34cb1d4df934972da9",
+            "prefix": "TextPrinters",
+            "path": "EnemyHealth",
+            "group": "TextPrinters/4d95be48-97a1-4ed9-8f1d-01f83db749a0"
+        },
+        {
+            "guid": "c87cebd3f0d4f174789cd351ce9591c4",
+            "prefix": "TextPrinters",
+            "path": "Fullscreen",
+            "group": "TextPrinters/523ff834-5315-4e4d-b862-2718f4604431"
+        },
+        {
+            "guid": "951825404e61183488290b98c73e17bf",
+            "prefix": "TextPrinters",
+            "path": "PlayerHealth",
+            "group": "TextPrinters/a1bd3f18-4235-4e44-85e4-d04d52501654"
+        },
+        {
+            "guid": "3f5f9019ce7a54d4fba703cc6e6416ef",
+            "prefix": "TextPrinters",
+            "path": "PlayerStamina",
+            "group": "TextPrinters/9564d692-8c64-47a0-831d-408b6c1d9eac"
+        },
+        {
+            "guid": "781828b806deb1e4cbf50ef9de41da10",
+            "prefix": "TextPrinters",
+            "path": "Wide",
+            "group": "TextPrinters/79491282-7c12-4b54-8b28-4e2597c0d201"
+        },
+        {
+            "guid": "7fba909c66b25324cb77db18679c2c96",
+            "prefix": "UI",
+            "path": "BacklogUI",
+            "group": ""
+        },
+        {
+            "guid": "71da50c8dae82bd42ba67528804e820c",
+            "prefix": "UI",
+            "path": "CGGalleryUI",
+            "group": ""
+        },
+        {
+            "guid": "702c32b2de0c0784b9a66ec90601874f",
+            "prefix": "UI",
+            "path": "ClickThroughPanel",
+            "group": ""
+        },
+        {
+            "guid": "88d03f19bcbff914ba33a7c9895e2d7c",
+            "prefix": "UI",
+            "path": "ConfirmationUI",
+            "group": ""
+        },
+        {
+            "guid": "1add671f8348e8443bcc56290e82fc5e",
+            "prefix": "UI",
+            "path": "ContinueInputUI",
+            "group": ""
+        },
+        {
+            "guid": "671ceb4f549ddf046913d7debf113469",
+            "prefix": "UI",
+            "path": "ExternalScriptsUI",
+            "group": ""
+        },
+        {
+            "guid": "53aad00e5cf184e458adb001c550518a",
+            "prefix": "UI",
+            "path": "LoadingUI",
+            "group": ""
+        },
+        {
+            "guid": "f9a211517d1cb1a44964dc2254463049",
+            "prefix": "UI",
+            "path": "MovieUI",
+            "group": ""
+        },
+        {
+            "guid": "480f5db62ea305c46b89a86496d2a0c9",
+            "prefix": "UI",
+            "path": "PauseUI",
+            "group": ""
+        },
+        {
+            "guid": "a32c73a3aff4b274c85b3ff16c854b07",
+            "prefix": "UI",
+            "path": "RollbackUI",
+            "group": ""
+        },
+        {
+            "guid": "8d53726b3d08433479398f02b4780e7f",
+            "prefix": "UI",
+            "path": "SaveLoadUI",
+            "group": ""
+        },
+        {
+            "guid": "e3b234b4273b7f64ab3f1d9fe425ed23",
+            "prefix": "UI",
+            "path": "SceneTransitionUI",
+            "group": ""
+        },
+        {
+            "guid": "735d6aa767879aa469134858c5b2f0a7",
+            "prefix": "UI",
+            "path": "ScriptNavigatorUI",
+            "group": ""
+        },
+        {
+            "guid": "65c37f59e9b266f468dd5381fdc03fc3",
+            "prefix": "UI",
+            "path": "SettingsUI",
+            "group": ""
+        },
+        {
+            "guid": "f5aae572225ee1b4c96d1a17fc5cb073",
+            "prefix": "UI",
+            "path": "TipsUI",
+            "group": ""
+        },
+        {
+            "guid": "4b121aa1be1b7e04480b452c595ff17a",
+            "prefix": "UI",
+            "path": "TitleUI",
+            "group": ""
+        },
+        {
+            "guid": "dd85ce99288c2f8488447fa511b1c0d6",
+            "prefix": "UI",
+            "path": "ToastUI",
+            "group": ""
+        },
+        {
+            "guid": "bb95f484e341dcd4391a572f22b7d067",
+            "prefix": "UI",
+            "path": "VariableInputUI",
+            "group": ""
+        }
+    ]
+}

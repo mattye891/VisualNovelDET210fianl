@@ -1,0 +1,138 @@
+; This is gonna be big
+@if "!hasMetUnknown"
+    @goto CyrusHous#FirstMeet
+@else if:hasMetUnknown&&!freedCyrus
+    @goto CyrusHous#TrappedTalk
+@else if:!talkedCyrus
+    @goto CyrusHous#Questions
+@else if:talkedCyrus&&!hasElixir
+    @goto CyrusHous#ElixirStuff
+# FirstMeet
+Valeria walks up to the blocked shop
+Before she can open her mouth, a voice begins to shout from behind the rock
+@hide CY
+CY: Hello? Is someone out there? Please, help. I've been trapped in here for days!
+# FirstChoice
+@char V.Neutral pos:25
+@choice "Who are you?"
+    V: Who are you?
+    CY: Does that really matter right now!? I need help
+    @goto CyrusHous#FirstChoice
+@choice "How can I help?"
+    V.Determined: Don't worry, I'll help you. How can I move this rock?
+    CY: There might be a machine somewhere that could help you move this rock. I'm not entirely sure where, though.
+    @set hasMetUnknown=true
+    @goto CyrusHous#FirstChoice
+@choice Leave
+    @remove BackAlley
+    @goto MainArea3
+
+# TrappedTalk
+CY: Have you found a way to move this rock yet?
+@if hasMachine
+    V.Happy: Yes, I found an old machine that was designed to move large objects. Give me one second.
+    Valeria takes the repaired machine out of her bag. It immediately begins removing the rocks away from the door.
+    @show CY
+    @char CY.Happy pos:75,25
+    CY: Thank you so much! My name is Cyrus. Please, come inside
+    @back CyrusInterior id:BackAlley
+    @set CYName="Cyrus"
+    CY.Sad: I thought everyone had left[wait 1] or worse.
+    @set freedCyrus=true
+    @goto CyrusHous#FreedCyrus
+@else
+    V: No, not yet.
+    @remove BackAlley,CY
+    @goto MainArea3
+# FreedCyrus
+@if defeated1
+    V: I know the innkeeper is still here
+    CY.Happy: Ah, Clementine. Such a feisty one. I'm glad she's still here.
+    @set "CLName=\"Clementine"
+CY.Neutral: You're not from here, are you? Well, is there anything you want to know about our formerly fair city?
+# Questions
+@show CY
+@choice "What Happened?"
+    V.Neutral: Do you know what happened to this city?
+    CY.Angry: My memory is a bit foggy but I remember seeing fire coming from the king's castle. Monsters also came from the castle led by a court member named Darius.
+    CY: He led the creatures into the town using some form of of dark magic to control them and bring them back to life. They attacked everyone in sight and burned much of it to the ground. I'm still unsure of the reason.
+    V.Surprised: <i>Dark magic? I thought magic was myth
+    @goto CyrusHous#Questions
+@choice "What was this shop?"
+    V.Neutral: What did your shop sell before the city was destroyed?
+    CY.Happy: I am an alchemist, blending both science and magic. I created various elixirs to sell and funded my research that way. [char CY.Sad]Such wonderful times.
+    He appears to be lost in though
+    @goto CyrusHous#Questions
+@choice "Is there a fix for the city?"
+    V.Determined: Is there any way to fix the city? Or at least a way to stop the creatures from destroying more?
+    CY.Happy: Well, I have long been working on way to stop those beasts, and I finally figured it out. I suppose getting trapped in my home with my equipment for a few weeks had its benefits.
+    V.Confused: What is it?
+    CY.Neutral: Imbuing water with a certain element weakens the creatures. A quarter bottle of golden water is enough to seal away the magic from the creatures
+    CY: If we were to use an entire bottle on Darius, it should be enough to contain his magic and stop all of his creatures.
+    CY.Sad: Unfortunately, I used all of my water and gold experimenting with the elixir, so I don't have any left.
+    CY.Neutral: Would you be willing to get some water and gold for me?
+    @choice "Of course"
+        V.Determined: Of course. I don't want Darius to hurt any other cities.
+        CY.Happy: Wonderful! Here is a bottle for the water. If I recall correctly, there was a fountain that still had some water in it, though its likely all gone now.
+        CY: As for the coin, maybe a shop keep that's still around has some gold coins left. Or, maybe there's some still in the fountain.
+        V.Determined: Got it. I'll find those and bring them back to you.
+        @set talkedCyrus=true
+    @choice No
+        V: No
+        @char CY.Surprised
+        Cyrus is stunned and speechless. Before he can even try to convince Valeria to help, she's already left his house.
+        @goto MainArea3
+@choice Leave
+    V: I'm ok for now, thanks
+    @remove BackAlley,CY
+    @goto MainArea3
+
+# ElixirStuff
+@show CY
+CY.Neutral: Have you got the materials I asked for?
+@choice "Give water" lock:!hasWater||givenWater
+    V: Here's the water from the fountain
+    CY: Perfect
+    @if "!givenCoin"
+        CY: Now all I need is the gold
+    @set givenWater=true
+    @goto CyrusHous#ElixirCheck
+@choice "Give coin" lock:!hasCoin||givenCoin
+    V: Here's the gold coin
+    CY: Wonderful
+    @if "!givenWater"
+        Now I just need the water.
+    @set givenCoin=true
+    @goto CyrusHous#ElixirCheck
+@choice "Where do I get them?"
+    V: Where can I get the gold and water again?
+    CY.Neutral:  If I recall correctly, there was a fountain that still had some water in it, though its likely all gone now.
+    CY: As for the coin, maybe a shop keep that's still around has some gold coins left. Or, maybe there's some still in the fountain.
+    V: Got it
+    @goto CyrusHous#ElixirStuff
+@choice Leave
+    V: No, not yet. I'll keep lookinh
+    @remove BackAlley,CY
+    @goto MainArea3
+
+# ElixirCheck
+@if givenCoin&&givenWater
+    CY.Happy: I can make the elixir.
+    @set hasElixir=true
+    CY.Neutral: Now we just need to find Darius
+    I think I can help with that.
+    @-
+    @char CY pos:50,25
+    @char CL pos:75,25
+    CY.Happy: Clementine! It's been too long.
+    CL.Neutral: No time for chitchat. I saw Darius at the marketplace statue on my way over here.
+    V.Confused: Why did you come here?
+    CL: Heard that Cyrus was free from his house. Wanted to see how bad his house was after being locked up for weeks on end.
+    CY.Happy: It's good to see you too Clementine.
+    Cyrus and Clementine began to argue, well Clementine was the one arguing. There's definitely history there.
+    V: I'm[wait .5] gonna go fight Darius
+    Valeria swiftly exits the house
+    @remove BackAlley,CY,CL
+    @goto MainArea3#Choices
+@else
+    @goto CyrusHous#ElixirStuff

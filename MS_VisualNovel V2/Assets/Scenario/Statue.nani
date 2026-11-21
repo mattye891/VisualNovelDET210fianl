@@ -1,0 +1,95 @@
+@back Statue id:MarketPlace
+@char V.Neutral pos:50
+The statue seems to have once depicted two people. The person on the right appears to be an ethereal looking girl.
+V: Why is only half of it destroyed
+@if "!hasElixir"
+# StatueChoice
+    Valeria notices writing at the base of the statue.
+    @choice "Examine Writing"
+        V: Huh...the girl's name is intentionally scratched away. Her name is gone, but her image is still here?
+        @goto Statue#StatueChoice
+    @choice Leave
+        Valeria heads back to the ruined marketplace
+        @goto MainArea3#Choices
+@else
+    @goto Statue#Darius
+
+
+
+# Darius
+@char V pos:25
+A tall man is standing in front of the statue. Behind the statue is a large, skeletal dragon.
+V.Determined: Darius!
+@char D.Neutral pos:60,25
+The man turns when his name is said.
+D.Happy: In the partial flesh.
+D: You must be Valeria. I've been hearing so much about you from all my creatures.
+D.Angry: The same ones you've been destroying!
+D: I worked for years studying and perfecting my magic, and when I finally get a chance to use it[-] YOU show up and destroy all my hard work!
+@char V.Angry pos:25
+@choice "Throw the elixir" goto:Statue#End
+
+# End
+V: I've had enough of your talking!
+Valeria takes the elixir out of her belt
+V.Determined: CATCH!
+Valeria throws the elixir at Darius.
+Darius laughs
+D.Happy: And what is that suppose to do? Make me melt like a witch?
+Darius's laughter is cutoff once the bottle breaks and the elixir's golden glow spreads around him.
+D.Surprised: What did you just do?!
+@choice "Took away your powers"
+    V.Neutral: I just took away your magic. Good luck creating your monsters without it.
+    D.Surprised: No No NO![-]I CANNOT go down like this! ATTACK HER!
+    Darius tried shouting at his dragon, but the only response was violent shaking.
+    The green glow coming off of Darius's body began to fade as the elixir continued swirling around him.
+    D: I can't lose them! Without my powers I'M <b>NOTHING</b>! [-]I'M WORTHLESS TO HER!
+    D.Angry: I WONT FAIL HER!
+    @goto Statue#Final
+@choice "Saved this city"
+    @goto Statue#Saved
+@choice "My Job"
+    V: My job.
+    D.Happy: Don't make me laugh. You came here to sell your inventions. That was your job. And you failed to do it!
+    V.Determined: Says the <b>former</b> court member. Sounds like you weren't too goof at your job either.
+    Darius growled. She had clearly struck a nerve
+    D.Angry: I'll make you EAT THOSE WORDS!
+    @goto Statue#Final
+
+# Saved
+V.Neutral: I saved this city from your tyranny.
+D.Happy: No...you've set this city up for failure.
+D.Angry: We saved it from tyranny with our magic. Magic that you just took away!
+V.Determined: Don't lie to yourself, Darius
+@choice "You don't have friends"
+    V.Neutral: You don't have any friends.
+    D.Happy: Oh, I have far more than you think.
+    D.Neutral: Shame you wont get to meet them. [-]I'm going to DESTROY YOU HERE AND NOW!
+@choice "Your magic destroyed this city"
+    V.Neutral: Your magic and creatures are what destroyed this city.
+    D.Neutral: I don't expect an outsider to understand. What happened here is none of your business.
+    D.Happy: But if you want it to be you business so badly...
+    D.Angry: THEN I'LL GLADLY MAKE IT YOUR BUSINESS
+
+# Final
+Darius charged forward at Valeria with a glowing hand. She [char V.Combat]Prepared for an attack when-[-]Darius froze in place inches away from Valeria. The green of his body was replaced by the golden elixir before it burst out of him in bright golden light, leaving a normal human in it's wake
+D.Sad: Elara...
+D: ...forgive me...
+
+The skeletal dragon falls to the ground with a crash, all the magic powering it is gone.
+Valeria looks down at the unconscious Darius
+@choice "I hope she doesn't"
+    V.Angry: I hope Elara, whoever she is, doesn't forgive you. You don't deserve her forgiveness
+@choice "I hope she does"
+    V.Sad: I hope Elara does.
+    V: For your sake, I hope she does...
+@choice Goodbye
+    V.Neutral: Goodbye, Darius. It hasn't been a pleasure.
+@remove V,D
+@back Black.Crossfade id:BadEnd time:0.1
+Valeria defeated Darius. But, few questions have been answered.
+Where did the magic come from? Who was in that statue? Who is Elara?
+That's for me to know and you to find out next time...
+
+THE END[wait 0]
+For now[format <size=30>%TEXT%</size>]

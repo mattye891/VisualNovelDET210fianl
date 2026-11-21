@@ -1,0 +1,18 @@
+@back Main id:BackAlley
+@char V.Neutral pos:50
+Valeria walks into the alleyway
+There are an assortment of shops, though these ones seem to be more intact than all the others.
+Two in particular catch Val's interest:
+A blacksmith shop to the left. There seems to be an animal like noise coming from it.
+And shop whose door is blocked by a large rock
+@char V pos:25
+# Choices
+Where should Valeria go?
+@choice "The blacksmith"
+    @goto BlackSmithFight if:!defeated2
+    @goto BlackSmithFight#PostDefeat if:defeated2
+@choice "The blocked shop" goto:CyrusHous id:ShopName
+@choice "Back to the previous area"
+    Valeria heads back to the marketplace.
+    @remove BackAlley
+    @goto MainArea2#DirectionChoice

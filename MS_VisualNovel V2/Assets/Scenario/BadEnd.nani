@@ -1,0 +1,25 @@
+@back BadEndCity id:BadEnd
+
+@char V.Neutral pos:25
+Valeria gets on her wagon and leaves.
+
+@char BA pos:75
+She travel's to a different city and begins to sell her machines[wait i3]unaware of the magic that infected them
+
+@hidePrinter
+@remove V
+@slide BA.Off from:75 to:50
+@wait 1
+@char BA.Evil via:Crossfade scale:2,2 pos:,-50 time:2
+@back BadEnd id:BadEnd
+@-
+@back Black id:BadEnd
+@if hasElixir
+    You seriously quit right before the end?!
+    Yes, I'm talking to <b>YOU</b>
+    You went through all the trouble of my game, just to give up? [-]Why? Just to see what would happen?!
+    I'm insulted!
+    You're lucky I'm too busy to make a hard mode
+    Because if I wasn't...[wait 1]Let's just say the fights would be a lot harder.
+
+@goto OpeningDialogue

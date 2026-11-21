@@ -1,0 +1,185 @@
+@back BlackSmith id:BackAlley
+Valeria walks into the blacksmith shop
+@char V.Neutral pos:50
+V.Neutral: I know I heard something over here...
+; This is to text the combat?
+# FightStart
+As Valeria begins looking around, the source of the noise quickly reveals itself
+A large wolf with many mechanical parts rises from the rubble, its rusted parts making an awful noise as they try to move.
+@char V.Combat pos:25
+@char MW.Neutral pos:75 look:Right scale:0.5
+; Can we display the health?
+@set EHealth=10
+@set PHealth=10
+@set EWait=false
+@set PStamina=1
+@showprinter PlayerHealth
+@print "Health: {PHealth}" printer:PlayerHealth !waitInput
+@showPrinter PlayerStamina
+@print "Stamina: {PStamina}" printer:PlayerStamina !waitInput
+@showprinter Dialogue
+@showPrinter EnemyHealth
+@print "Enemy Health: {EHealth}" printer:EnemyHealth !waitInput
+@-
+# DefWhileLoop
+@set PDamage=0
+@set EDamage=0
+@set PShield=false
+@set EShield=false
+@set PFullBlock=false
+@set EFullBlock=false
+@set PWait=false
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@print "Valeria's Turn!" printer:Dialogue
+; The player's combat controls
+@choice "Regular Attack -1 stamina" lock:PStamina<1 goto:BlackSmithFight#PRegularAttack
+@choice "Charged Attack -3 stamina" lock:PStamina<3 goto:BlackSmithFight#PChargedAttack
+@choice "Block -0 Stamina" goto:BlackSmithFight#PShield
+@choice "Charge Weapon +1 stamina" goto:BlackSmithFight#PWait
+
+# PRegularAttack
+@print "Valeria lunges forward with her claymore!" printer:Dialogue
+@set PDamage=2
+@set PStamina--
+@goto #EnemyTurn
+
+# PChargedAttack
+@print "Valeria's claymore releases a large blast of lightning!" printer:Dialogue
+@set PStamina-=3
+@set PDamage=4
+@set PWait=true
+@goto #EnemyTurn
+
+# PWait
+@print "Valeria begins charging her weapon!" printer:Dialogue
+@set PDamage=0
+@set PStamina++
+@goto #EnemyTurn
+
+# PShield
+@print "Valeria prepares to block incoming attacks with her claymore" printer:Dialogue
+@set PDamage=0
+@set PShield=true
+@if PShield
+    @random weight:53,47
+        @set PFullBlock=false
+        @set PFullBlock=true
+@endIf
+@goto #EnemyTurn
+
+# EnemyTurn
+
+; Enemy's combat
+@print "Enemy's Turn!" printer:Dialogue
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@-
+@set EShield=false
+@random weight:50,25,25
+    @set EChoice=1
+    @set EChoice=2
+    @set EChoice=3
+@if EWait
+    @goto #EChargedAttack
+@else if:!EWait
+    @if EChoice==1
+        @goto #ERegularAttack
+    @else if:EChoice==2
+        @goto #EWait
+    @else if:EChoice==3
+        @goto BlackSmithFight#EShield
+
+# ERegularAttack
+@print "The wolf spins around and hit's Valeria with it's mechanical tail!" printer:Dialogue
+@-
+@set EDamage=2
+@goto #Damage
+
+# EChargedAttack
+@print "The wolf uses its knife-like claws to slash at Valeria, with the claws falling off after the blow!" printer:Dialogue
+@-
+@set EDamage=4
+@set EWait=false
+@goto #Damage
+
+# EWait
+@set EWait=true
+@set EDamage=0
+@print "The wolf's gears begin to grind loudly as its claws are slowly revealed to be sharp as knives" printer:Dialogue
+@-
+@print "Valeria should prepare for a damaging blow" printer:Dialogue
+@-
+@goto #Damage
+
+# EShield
+@set EShield=true
+@set EDamage=0
+@random weight:55,45 if:EShield
+    @set EFullBlock=false
+    @set EFullBlock=true
+@print "The wolf braces for an attack" printer:Dialogue
+@-
+@goto #Damage
+
+; Damage Calculations
+@-
+# Damage
+@if EShield&&PDamage!=0
+    @if EFullBlock
+        @print "The wolf blocked the entire attack!" printer:Dialogue !waitInput
+        @-
+        @set PDamage=0
+    @else
+        @set PDamage--
+        @print "The wolf only blocked part of the attack!" printer:Dialogue
+        @-
+@endIf
+
+# EnemyDamaged
+@set EHealth-=PDamage
+@set EHealth=0 if:EHealth<0
+@print "Enemy Health: {EHealth}" printer:EnemyHealth speed:10
+@if EHealth<=0
+    @goto BlackSmithFight#Win
+
+@if PShield&&EDamage!=0
+    @if PFullBlock
+        @print "Valeria blocked the entire attack!" printer:Dialogue
+        @-
+        @set EDamage=0
+    @else
+        @set EDamage--
+        @print "Valeria blocked part of the attack!" printer:Dialogue
+        @-
+
+@set PHealth-=EDamage
+@set PHealth=0 if:PHealth<0
+@print "Health: {PHealth}" printer:PlayerHealth speed:10
+@else if:PHealth<=0
+    @goto BlackSmithFight#Lose
+
+@print "Stamina: {PStamina}" printer:PlayerStamina speed:10
+@set PStamina++ if:!PWait
+@goto BlackSmithFight#DefWhileLoop
+# Lose
+@print "You lost!" printer:Dialogue
+@-
+@goto #FightStart
+
+# Win
+@print "You won!" printer:Dialogue
+@char MW.Dead
+@goto #End
+@-
+
+# End
+@hidePrinter PlayerStamina
+@hidePrinter PlayerHealth
+@hidePrinter EnemyHealth
+
+The wolf lets out one more screeching noise before it freezes and falls with a loud THUD and a cloud of dust.
+@remove MW
+@set defeat2=true
+@goto AlleyWay#Choices
+# PostDefeat
+There's nothing else of interest here!
+@goto AlleyWay#Choices

@@ -1,0 +1,59 @@
+@printer Dialogue
+@back Black id:MainBackground
+@char V.Neutral
+Valeria gets off her mechanical wagon. [-]She immediately goes to check on all of her inventions to see if they made it through the trip.
+@char V.Happy
+Seeing them all in tact, Valeria turns towards the city.
+@remove MainBackground
+@back Area1 id:MarketPlace
+@hideChars wait!
+@-
+@char V look:Left appearance:Surprised pos:25 !wait
+The city is completely destroyed. Buildings are broken, trees have been burned, and virtually all signs of life are gone, except for the few bugs that are scurrying around.
+V.Surprised: Whoa...[wait i1]What happened here?
+@hideChars
+There are three areas that catch Valeria's eye:
+An open area like the one Val's currently in, a marketplace perhaps?
+Finally, an inn, if what remains can even be called that. There is a faint scurrying noise coming from that direction
+
+# DirectionChoice1
+@char V.Confused look:Right pos:25
+@back Area1 id:MarketPlace
+@hideChars
+@show V
+Where should Valeria go?
+@choice "Left to the fountain" pos:100,100 handler:ButtonList
+    Valeria heads towards the fountain.
+    @goto Fountain
+@choice "Forward to the marketplace" pos:100,100 handler:ButtonList
+    Valeria walks towards the gathering place
+    @goto MainArea2
+@choice "Right to the inn" pos:75 handler:ButtonList
+    Valeria makes her way to the inn.
+    @goto Inn#Choice if:defeat1
+    @goto Inn#NotDefeat if:!defeat1
+@choice "Leave the city" goto:MainArea1#badEnd id:badChoice pos:75 handler:ButtonList
+# badEnd
+@char V.Neutral look:Left
+Valeria looks back to her wagon
+
+V: <i> Is this really my problem? I mean there are other cities where I can sell my inventions.
+V.Sad: <i>...but, what if whatever happened here spreads to other cities? [-]<i>What if it spreads to my town, to <b>my</b> family?
+V: <i> Should I really just leave?
+@choice Stay
+    V.Neutral: No, I need to figure out what happened here. If not for the people of this city, then for my family.
+    @goto MainArea1#DirectionChoice1
+@choice Leave
+    @if hasElixir
+        V.Confused: I have everything I need to stop Darius and help these people. Should I really just abandon them when we're this close to the end?
+        @choice Stay
+            V.Determined: No, I've already come so far with helping these people.
+            V: They put their faith in me to save them. I can't let them down.
+        @choice Leave
+            V.Neutral: I've already done enough for them
+            V: Cyrus can use the elixir himself, I don't need to put myself in any more danger
+            @goto BadEnd
+    @else
+        V.Neutral: It's really not my problem. [wait i1]I'll just go to another city
+        @goto BadEnd
+    

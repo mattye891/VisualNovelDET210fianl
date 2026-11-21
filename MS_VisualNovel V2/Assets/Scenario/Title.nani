@@ -1,0 +1,10 @@
+; For example, let's set 'Title' background.
+@back Title
+
+; Note that since we don't have a real background resource yet,
+; Naninovel renders it as a placeholder with abstract visuals.
+
+; Show the title menu.
+@showUI TitleUI
+
+; Click "NEW GAME" to play the entry script.

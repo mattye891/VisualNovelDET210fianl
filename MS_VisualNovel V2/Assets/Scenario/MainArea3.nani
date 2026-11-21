@@ -1,0 +1,28 @@
+@back Area3 id:MarketPlace
+@char V pos:25
+Valeria walks towards the marketplace, going towards the further section that somehow has even more destroyed buildings.
+V.Sad: The buildings here are nearly burnt to ashes
+Valeria scans the area and three places get her attention:
+@if "!freedCyrus"
+    A shop blocked by boulders and rubble to the left
+@else
+    Cyrus's shop to the left
+A statue straight ahead. Only half of it has been destroyed.
+A path that goes around a corner. There seems to be smoke coming from that direction
+# Choices
+@char V pos:25
+@char V.Confused
+Where should Valeria go?
+@choice "To the shop"
+    Valeria goes to the shop on her left.
+    @goto CyrusHous
+@choice "To the statue"
+    Valeria walks straight ahead to look at the statue.
+    @goto Statue
+@choice "To the smoke"
+    Valeria goes down the path and around the corner.
+    @goto MoltenMonster if:!defeated3
+    @goto MoltenMonster#PostDefeat if:defeated3
+@choice "Back to the previous area"
+    Valeria goes back the marketplace area
+    @goto MainArea2#DirectionChoice

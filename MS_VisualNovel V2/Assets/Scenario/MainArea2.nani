@@ -1,0 +1,40 @@
+@back Area2 id:MarketPlace
+
+@char V.Sad pos:50
+Valeria looks around the marketplace. The sheer number of burned buildings are enough to sicken her
+As she looks around the charred ruins she notices:
+A small gleam of metal to the right
+An alleyway to the left
+And even more charred ruins ahead
+
+# DirectionChoice
+@back Area2 id:MarketPlace visible!
+Where should Valeria go?
+@choice "Right, towards the metal" goto:MainArea2#MetalFirst id:Metal
+@choice "Left, towards the alley" goto:AlleyWay
+@choice "Ahead, towards even more ruins" goto:MainArea3
+@choice "Back to the previous area"
+    Valeria heads back to the city's entrance
+    @goto MainArea1#DirectionChoice1
+    
+
+# MetalFirst
+Valeria walks towards the gleaming metal
+V: Huh It looks like a rusted machine
+@if hasWrench&&!hasMachine
+    V.Happy: I knew that wrench would come in handy! Now let me just...
+    V: There! Good as new. Well kinda.
+    @if hasMetUnknown&&!freedCyrus
+        V.Surprised: Hey...this machine looks like it can move the rock in front of that house!
+        V.Happy: I should bring it with
+        @set hasMachine=true
+    @else
+        V.Neutral: This might belong to someone.[-]I should leave it here for now
+@else if:!hasWrench
+    Valeria rummages around in her tool belt
+    V.Sad: Looks like I don't have the necessary tools to fix it right now
+@else
+    # MetalScene
+    There's nothing of interest left here.
+    @addChoice "Right, towards where that machine was" id:Metal goto:MainArea2#MetalScene
+@goto MainArea2#DirectionChoice

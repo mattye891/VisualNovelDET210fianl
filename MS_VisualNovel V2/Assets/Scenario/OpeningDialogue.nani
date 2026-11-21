@@ -1,0 +1,77 @@
+@set defeat1=false
+@set defeat2=false
+@set defeat2=false
+@set canTalkCoin=true
+@set hasWrench=false
+@set hasMachine=false
+@set hasCoin=false
+@set hasWater=false
+@set talkedCyrus=false
+@set freedCyrus=false
+@set hasMetUnknown=false
+@set givenCoin=false
+@set givenWater=false
+@set hasElixir=false
+
+@printer Fullscreen
+You are Valeria, a traveling engineer and merchant in a steampunk world.
+Valeria recently left her home to sell her wares in the capital city. [wait i1]The capital had always been a place for thriving business.
+However, not all is as it seems when she arrives there...
+@goto MainArea1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+
+
+                                
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+                

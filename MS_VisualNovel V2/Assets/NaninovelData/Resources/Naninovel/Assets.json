@@ -313,6 +313,12 @@
             "group": ""
         },
         {
+            "guid": "94d337ac99066e24790dd8f0d4e8c885",
+            "prefix": "Scripts",
+            "path": "Darius Fight",
+            "group": ""
+        },
+        {
             "guid": "0371d351973f5054b895c8f73cd3463b",
             "prefix": "Scripts",
             "path": "Fountain",
@@ -331,7 +337,7 @@
             "group": ""
         },
         {
-            "guid": "4a3ec559f306e3946b0b76c55226d997",
+            "guid": "94d337ac99066e24790dd8f0d4e8c885",
             "prefix": "Scripts",
             "path": "InnFight 1",
             "group": ""

@@ -25,19 +25,26 @@ The man turns when his name is said.
 D.Happy: In the partial flesh.
 D: You must be Valeria. I've been hearing so much about you from all my creatures.
 D.Angry: The same ones you've been destroying!
-D: I worked for years studying and perfecting my magic, and when I finally get a chance to use it[-] YOU show up and destroy all my hard work!
+D: I worked for years studying and perfecting my magic, and when I finally get a chance to use it[-] YOU show up and destroy all my hard work![-]It's time I put an end to you once and for ALL!
 @char V.Angry pos:25
-@choice "Throw the elixir" goto:Statue#End
+@goto "Darius Fight#FightStart"
 
 # End
-V: I've had enough of your talking!
 Valeria takes the elixir out of her belt
 V.Determined: CATCH!
 Valeria throws the elixir at Darius.
 Darius laughs
 D.Happy: And what is that suppose to do? Make me melt like a witch?
 Darius's laughter is cutoff once the bottle breaks and the elixir's golden glow spreads around him.
-D.Surprised: What did you just do?!
+D.Surprised: Ahhh...I cant...move!
+@goto "Darius Fight#DefWhileLoop"
+
+# EndDarius
+Darius collapses to the ground
+D: No...it can't end like this
+Darius raises a hand to send a blast of magic at Valeria, but as he tris, his formerly green arm is now golden. The blast he was charging immediately fades
+D.Mad: NO! What have you done to me!
+
 @choice "Took away your powers"
     V.Neutral: I just took away your magic. Good luck creating your monsters without it.
     D.Surprised: No No NO![-]I CANNOT go down like this! ATTACK HER!

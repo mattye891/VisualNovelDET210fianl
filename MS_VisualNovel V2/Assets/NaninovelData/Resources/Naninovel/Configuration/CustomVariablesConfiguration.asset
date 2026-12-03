@@ -72,3 +72,19 @@ MonoBehaviour:
     value: false
   - name: hasElixir
     value: false
+  - name: healNum
+    value: 0
+  - name: DAttackPower
+    value: 3
+  - name: DChargePower
+    value: 5
+  - name: DUsedStrong
+    value: false
+  - name: PUsedStrong
+    value: false
+  - name: hasSeenHeal
+    value: false
+  - name: hasUsedElixir
+    value: false
+  - name: freezeTimer
+    value: 3

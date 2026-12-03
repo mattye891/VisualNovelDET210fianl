@@ -23,8 +23,8 @@ MonoBehaviour:
     Culture=neutral, PublicKeyToken=null
   CompilerLocalization: {fileID: 11400000, guid: ecfd5703894a0fa4d828e75ccc400869, type: 2}
   InitializationScript: 
-  TitleScript: OpeningDialogue
-  StartGameScript: Entry
+  TitleScript: Title
+  StartGameScript: OpeningDialogue
   AutoAddScripts: 1
   AutoResolvePath: 1
   HotReloadScripts: 1

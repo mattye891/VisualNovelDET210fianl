@@ -8,11 +8,6 @@ Darius begins chanting a spell before pointing at the lifeless statue, now not s
 @set PHealth=10
 @set EWait=false
 @set PStamina=1
-@set dDefendDialouge="The statue shields Darius with its hands"
-@set dRegDialouge="Darius motions for the statue to charge at Valeria"
-@set dStrongDialouge="The statue mimics Darius's pose and shoots a blast of blue energy from her hand"
-@set dChargeDialouge="Darius holds his hand out and begins reciting some form of spell"
-@showprinter PlayerHealth
 @showprinter PlayerHealth
 @print "Health: {PHealth}" printer:PlayerHealth !waitInput
 @showPrinter PlayerStamina
@@ -139,10 +134,7 @@ V: I could use a heal about now!
 
 # ERegularAttack
 @set EDamage=DAttackPower
-@if "!hasUsedElixir"
-    @print "Darius motions for the statue to charge at Valeria" printer:Dialogue
-@else
-    @print "Darius shoots a small blast of magic at Valeria" printer:Dialogue
+@print "Darius motions for the statue to charge at Valeria" printer:Dialogue
 @-
 @goto #Damage
 
@@ -150,17 +142,14 @@ V: I could use a heal about now!
 @set EDamage=DChargePower
 @set EWait=false
 @set DUsedStrong=true
-@if "!hasUsedElixir"
-    @print "The statue mimics Darius's pose and shoots a blast of blue energy from its hand" printer:Dialogue
-@else
-    @print "Darius shoots a large blast of green energy from his hand" printer:Dialogue
+@print "The statue mimics Darius's pose and shoots a blast of blue energy from her hand" printer:Dialogue
 @-
 @goto #Damage
 
 # EWait
 @set EWait=true
 @set EDamage=0
-@print "Darius holds up his hand and begins reciting some form of spell" printer:Dialogue
+@print "Darius holds his hand out and begins reciting some form of spell" printer:Dialogue
 @-
 @print "Valeria should prepare for a damaging blow" printer:Dialogue
 @-
@@ -172,11 +161,7 @@ V: I could use a heal about now!
 @random weight:60,30 if:EShield
     @set EFullBlock=false
     @set EFullBlock=true
-@if "!hasUsedElixir"
-    @print "The statue shields Darius with its hands" printer:Dialogue
-@else
-    @print "Darius swats away the attack with his magic" printer:Dialogue
-
+@print "The statue shields Darius with its hands" printer:Dialogue
 @-
 @goto #Damage
 
@@ -236,13 +221,13 @@ V: I could use a heal about now!
 @print "You won!" printer:Dialogue
 @-
 @char D.Confused
-@hidePrinter PlayerStamina
-@hidePrinter PlayerHealth
-@hidePrinter EnemyHealth
 @goto Statue#Final
 @-
 
 # End
+@hidePrinter PlayerStamina
+@hidePrinter PlayerHealth
+@hidePrinter EnemyHealth
 
 # SecondHeal
 @hidePrinter PlayerHealth

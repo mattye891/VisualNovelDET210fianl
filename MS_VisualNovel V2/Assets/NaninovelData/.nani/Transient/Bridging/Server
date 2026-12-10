@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 [{"id":"a0e6885a87154654b6728175d5ef8023","type":0,"payload":"{\"name\":\"MS_VisualNovel V2 (Unity)\",\"version\":\"1.21.260926\"}"},{"id":"a1599b895adc43fc9638ce6492de6de9","type":3,"payload":"false"},{"id":"c6535673e4bd4d11b0ba8548851ded53","type":4,"payload":"false"},{"id":"b170ac6b14144af7b8fb376660d54594","type":2,"payload":"false"},{"id":"ad74e9bfee974eca87c5425f0522fbc0","type":1,"payload":"false"}]
+=======
+[{"id":"449fd1a5859b47c7a10997d3c4e15c0b","type":0,"payload":"{\"name\":\"MS_VisualNovel V2 (Unity)\",\"version\":\"1.21.260926\"}"},{"id":"a3cec781944d423f8298c7de950c3c7f","type":5,"payload":"{\"scriptPath\":\"BlackSmithFight\",\"lineIndex\":74,\"inlineIndex\":0}"},{"id":"b73dbb2b09174edbaacd6b61e5aa814d","type":3,"payload":"false"},{"id":"9e565a5126f24909bb23b791cf1d7f50","type":4,"payload":"false"},{"id":"7a67d8d21027427ab2441822849619c2","type":2,"payload":"false"},{"id":"faf653e8f6af413f868b53522d3d3361","type":1,"payload":"false"}]
+>>>>>>> parent of 740bcda (Added Darius boss fight)

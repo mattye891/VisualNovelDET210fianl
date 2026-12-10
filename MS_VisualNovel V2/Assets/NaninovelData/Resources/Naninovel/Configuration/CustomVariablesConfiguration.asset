@@ -88,5 +88,3 @@ MonoBehaviour:
     value: false
   - name: freezeTimer
     value: 3
-  - name: testAttack
-    value: '"this is to test if i can print custom text"'

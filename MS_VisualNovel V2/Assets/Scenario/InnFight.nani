@@ -85,7 +85,7 @@ A large rat leaps out int front of Valeria!
 
 # ERegularAttack
 @set EDamage=2
-@print \{testAttack\} printer:Dialogue
+@print "The rat lunges forward and scratches at Valeria" printer:Dialogue
 @-
 @goto #Damage
 
